@@ -69,7 +69,7 @@ const loginUser= async(req,res)=>{
 
           if (!user) {
             return res.status(400).json({
-                message: "Invalid email or password"
+                message: "Invalid email or password 1"
             });
         }
 
@@ -112,10 +112,10 @@ const getUsers = async (req, res) => {
 const verifyEmail= async(req,res)=>{
     const {email, otp}=req.body;
     try{
-          const user= await Use.findOne({email});
+          const user= await User.findOne({email});
 
           if(!user){
-            return res.json(404).json({
+            return res.status(404).json({
                 message:'User not found'
             });
           }
